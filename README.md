@@ -42,7 +42,9 @@ docker run --rm -p 127.0.0.1:18080:8080 -p 127.0.0.1:19090:9090 employee-service
 curl.exe -sS -X POST http://127.0.0.1:18080/employees -H "Content-Type: application/json" --data-binary "@samples/create-employee.json"
 ```
 
-Образ собирается на PR без публикации. После успешного CI в main собирается
+Docker workflow вызывается из CI через workflow_call после успешной проверки
+CI required. Образ собирается на PR и в учебных ветках без публикации.
+После успешного CI в main собирается
 проверенный коммит; при наличии секретов образ отправляется в Docker Hub
 с тегами `main` и `sha-<short>`. Ошибка CI не разрешает публикацию.
 

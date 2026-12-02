@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'demo/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -86,7 +86,14 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.27.4'
+      - name: Cache security tools
+        id: security-tools
+        uses: actions/cache@v4
+        with:
+          path: ~/go/bin
+          key: security-tools-${{ runner.os }}-go1.27.4-govuln1.4.0-gosec2.30.0
       - name: Install pinned security tools
+        if: steps.security-tools.outputs.cache-hit != 'true'
         run: |
           go install golang.org/x/vuln/cmd/govulncheck@v1.4.0
           go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
@@ -121,3 +128,9 @@ jobs:
           LINT: ${{ needs.lint.result }}
           SECURITY: ${{ needs.security.result }}
         run: test "$BUILD" = success && test "$LINT" = success && test "$SECURITY" = success
+
+  docker:
+    name: Docker image
+    needs: ci-success
+    uses: ./.github/workflows/docker.yml
+    secrets: inherit
