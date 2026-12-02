@@ -1,0 +1,6 @@
+*.exe
+coverage*
+artifacts/
+*.log
+.env
+!*.go
