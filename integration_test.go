@@ -16,7 +16,7 @@ import (
 	pb "example.com/employee-service/proto"
 	"example.com/employee-service/repository"
 	"example.com/employee-service/transport"
-	"github.com/go-kit/kit/log"
+	"github.com/go-kit/log"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"

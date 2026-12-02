@@ -43,6 +43,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
+          context: git
           images: ${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=main,enable=${{ github.event_name != 'pull_request' }}
@@ -55,8 +56,15 @@ jobs:
           push: ${{ github.event_name != 'pull_request' && env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=docker,dest=/tmp/employee-service.tar
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Save tested Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: employee-service-docker-image
+          path: /tmp/employee-service.tar
+          retention-days: 7
       - name: Publication status
         if: github.event_name != 'pull_request' && (env.DOCKERHUB_USERNAME == '' || env.DOCKERHUB_TOKEN == '')
         run: |
