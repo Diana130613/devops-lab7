@@ -1,4 +1,5 @@
 # Сервис сотрудников
+[![CI](https://github.com/Diana130613/devops-lab7/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Diana130613/devops-lab7/actions/workflows/ci.yml)
 
 Лабораторная работа 7 по настройке CI/CD в GitHub Actions.
 
