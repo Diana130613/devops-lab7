@@ -1,0 +1,10 @@
+.git
+.github
+artifacts
+coverage*
+*.exe
+*.log
+*_test.go
+README*
+docs
+scripts

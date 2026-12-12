@@ -76,3 +76,13 @@ jobs:
           version: v2.15.0
           args: --timeout=5m
           skip-cache: true
+
+
+  docker:
+    name: Docker publication
+    needs: [build-and-test, lint]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/docker.yml
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
